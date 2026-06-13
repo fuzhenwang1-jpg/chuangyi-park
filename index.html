@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>创艺生态园 — 东莞麻涌 · 自然生态乐园</title>
+    <meta name="description" content="创艺生态园，东莞最大蓝莓基地之一，114亩自然生态乐园。集蓝莓文化、自然教育、亲子游玩、团建拓展于一体。">
+    <style>
+        /* ===== Reset & Base ===== */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+            color: #2c3e2d;
+            background: #f7faf5;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        a { color: inherit; text-decoration: none; }
+        img { max-width: 100%; display: block; }
+        ul { list-style: none; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== Navbar ===== */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(86, 140, 80, 0.15);
+            transition: box-shadow .3s;
+        }
+        .navbar.scrolled { box-shadow: 0 2px 30px rgba(0,0,0,0.06); }
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 68px;
+        }
+        .navbar .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 20px;
+            font-weight: 700;
+            color: #2d6a2e;
+        }
+        .navbar .logo .logo-icon {
+            width: 36px; height: 36px;
+            background: linear-gradient(135deg, #4caf50, #2d6a2e);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: #fff; font-size: 18px;
+        }
+        .nav-links { display: flex; gap: 28px; align-items: center; }
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 500;
+            color: #3d5a3e;
+            transition: color .25s;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute; bottom: -4px; left: 0; right: 0;
+            height: 2px; background: #4caf50;
+            transform: scaleX(0); transition: transform .25s;
+        }
+        .nav-links a:hover { color: #2d6a2e; }
+        .nav-links a:hover::after { transform: scaleX(1); }
+
+        .hamburger {
+            display: none;
+            flex-direction: column; gap: 5px;
+            cursor: pointer; background: none; border: none; padding: 4px;
+        }
+        .hamburger span {
+            width: 26px; height: 2.5px;
+            background: #2d6a2e; border-radius: 2px;
+            transition: .3s;
+        }
+
+        /* ===== Hero ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(135deg, #1b3c1a 0%, #2d6a2e 40%, #4caf50 70%, #81c784 100%);
+            overflow: hidden;
+            padding: 120px 24px 80px;
+        }
+        .hero::before {
+            content: '';
+            position: absolute; inset: 0;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(255,255,255,0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 50%, rgba(255,255,255,0.06) 0%, transparent 50%);
+        }
+        .hero-particles {
+            position: absolute; inset: 0; overflow: hidden;
+            pointer-events: none;
+        }
+        .hero-particles span {
+            position: absolute;
+            width: 4px; height: 4px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            animation: floatUp linear infinite;
+        }
+        @keyframes floatUp {
+            0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+            10%  { opacity: 1; }
+            90%  { opacity: 1; }
+            100% { transform: translateY(-20vh) scale(1); opacity: 0; }
+        }
+        .hero-content { position: relative; z-index: 1; max-width: 820px; }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.18);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255,255,255,0.25);
+            color: #fff;
+            padding: 6px 20px;
+            border-radius: 30px;
+            font-size: 13px;
+            letter-spacing: 2px;
+            margin-bottom: 28px;
+        }
+        .hero h1 {
+            font-size: clamp(2.6rem, 7vw, 4.8rem);
+            font-weight: 800;
+            color: #fff;
+            line-height: 1.15;
+            margin-bottom: 12px;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.15);
+        }
+        .hero h1 span { color: #a5d6a7; }
+        .hero .subtitle {
+            font-size: clamp(1.05rem, 2vw, 1.35rem);
+            color: rgba(255,255,255,0.85);
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+        .hero .desc {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.7);
+            max-width: 600px;
+            margin: 6px auto 40px;
+            line-height: 1.8;
+        }
+        .hero .stats {
+            display: flex; flex-wrap: wrap; gap: 10px 24px;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+        .hero .stats span {
+            color: rgba(255,255,255,0.9);
+            font-size: 14px;
+            display: flex; align-items: center; gap: 6px;
+        }
+        .hero .stats strong {
+            color: #fff;
+            font-size: 20px;
+        }
+        .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 14px 36px; border-radius: 40px;
+            font-size: 15px; font-weight: 600;
+            border: none; cursor: pointer;
+            transition: all .3s;
+        }
+        .btn-primary {
+            background: #fff; color: #2d6a2e;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(255,255,255,0.25);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid rgba(255,255,255,0.5);
+            color: #fff;
+        }
+        .btn-outline:hover {
+            background: rgba(255,255,255,0.12);
+            border-color: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* ===== Section Common ===== */
+        section { padding: 90px 0; }
+        .section-title {
+            text-align: center;
+            margin-bottom: 56px;
+        }
+        .section-title .tag {
+            display: inline-block;
+            background: #e8f5e9;
+            color: #2d6a2e;
+            padding: 4px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+        .section-title h2 {
+            font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+            font-weight: 700;
+            color: #1a3b1a;
+        }
+        .section-title p {
+            color: #668066;
+            margin-top: 10px;
+            font-size: 15px;
+        }
+
+        /* ===== About ===== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        .about-visual {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            border-radius: 24px;
+            padding: 40px;
+            min-height: 360px;
+            display: flex; flex-direction: column;
+            justify-content: center;
+        }
+        .about-visual .big-number {
+            font-size: 4rem;
+            font-weight: 800;
+            color: #2d6a2e;
+            line-height: 1;
+        }
+        .about-visual .big-number small { font-size: 1.2rem; font-weight: 400; color: #558b2f; }
+        .about-visual .number-row {
+            display: flex; gap: 32px; margin: 20px 0 16px;
+        }
+        .about-visual .number-item { text-align: center; }
+        .about-visual .number-item .num {
+            font-size: 2rem; font-weight: 700; color: #1b5e20;
+        }
+        .about-visual .number-item .label {
+            font-size: 13px; color: #558b2f;
+        }
+        .about-text h3 {
+            font-size: 1.4rem;
+            color: #1a3b1a;
+            margin-bottom: 16px;
+        }
+        .about-text p {
+            color: #4d6b4d;
+            margin-bottom: 16px;
+            font-size: 15px;
+        }
+        .about-text .feature-list {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+            margin-top: 20px;
+        }
+        .about-text .feature-list li {
+            display: flex; align-items: center; gap: 8px;
+            font-size: 14px; color: #3d5a3e;
+        }
+        .about-text .feature-list li::before {
+            content: '🌿';
+        }
+
+        /* ===== Honors ===== */
+        .honors {
+            background: #fff;
+        }
+        .honor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 16px;
+        }
+        .honor-card {
+            background: #f7faf5;
+            border-radius: 16px;
+            padding: 20px 18px;
+            border-left: 4px solid #4caf50;
+            transition: transform .25s, box-shadow .25s;
+        }
+        .honor-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(76,175,80,0.12);
+        }
+        .honor-card .honor-num {
+            font-size: 12px; font-weight: 700;
+            color: #4caf50; letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+        .honor-card .honor-name {
+            font-size: 14px; font-weight: 600;
+            color: #1a3b1a;
+            margin-bottom: 4px;
+        }
+        .honor-card .honor-from {
+            font-size: 12px; color: #668066;
+        }
+
+        /* ===== Attractions ===== */
+        .attractions {
+            background: #f7faf5;
+        }
+        .attraction-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 24px;
+        }
+        .attraction-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 32px 24px;
+            transition: transform .3s, box-shadow .3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .attraction-card::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #4caf50, #81c784);
+        }
+        .attraction-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.06);
+        }
+        .attraction-card .emoji {
+            font-size: 2.4rem;
+            margin-bottom: 12px;
+        }
+        .attraction-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+            color: #1a3b1a;
+        }
+        .attraction-card p {
+            font-size: 14px;
+            color: #668066;
+            line-height: 1.7;
+        }
+
+        /* ===== Route Map ===== */
+        .route-section { background: #fff; }
+        .route-flow {
+            display: flex; flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .route-node {
+            background: #e8f5e9;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 13px;
+            color: #1b5e20;
+            font-weight: 500;
+            display: flex; align-items: center; gap: 6px;
+        }
+        .route-node .num {
+            background: #4caf50;
+            color: #fff;
+            width: 22px; height: 22px;
+            border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 11px; font-weight: 700;
+        }
+        .route-arrow {
+            color: #a5d6a7;
+            font-size: 18px;
+            display: flex; align-items: center;
+        }
+
+        /* ===== Study / Courses ===== */
+        .study-section { background: #f0f7ef; }
+        .course-category {
+            margin-bottom: 40px;
+        }
+        .course-category h3 {
+            font-size: 1.15rem;
+            color: #1a3b1a;
+            margin-bottom: 16px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 12px;
+        }
+        .course-item {
+            background: #fff;
+            border-radius: 12px;
+            padding: 14px 16px;
+            font-size: 14px;
+            color: #3d5a3e;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+            transition: background .2s;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .course-item:hover { background: #e8f5e9; }
+
+        /* ===== Dining & Accommodation ===== */
+        .stay-section { background: #fff; }
+        .stay-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        .stay-card {
+            background: #f7faf5;
+            border-radius: 20px;
+            padding: 28px 24px;
+            transition: transform .3s;
+        }
+        .stay-card:hover { transform: translateY(-4px); }
+        .stay-card .emoji { font-size: 2rem; margin-bottom: 8px; }
+        .stay-card h3 { font-size: 1.1rem; margin-bottom: 8px; color: #1a3b1a; }
+        .stay-card p { font-size: 14px; color: #668066; }
+        .stay-card ul { margin-top: 10px; }
+        .stay-card ul li {
+            font-size: 13px; color: #4d6b4d;
+            padding: 3px 0; padding-left: 16px;
+            position: relative;
+        }
+        .stay-card ul li::before {
+            content: '•'; position: absolute; left: 4px;
+            color: #4caf50;
+        }
+
+        /* ===== Team Building ===== */
+        .team-section { background: #f0f7ef; }
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        .team-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            transition: transform .3s;
+        }
+        .team-card:hover { transform: translateY(-4px); }
+        .team-card .emoji { font-size: 2.2rem; margin-bottom: 8px; }
+        .team-card h4 { font-size: 1rem; color: #1a3b1a; margin-bottom: 4px; }
+        .team-card p { font-size: 13px; color: #668066; }
+
+        /* ===== Products ===== */
+        .product-section { background: #fff; }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 16px;
+        }
+        .product-item {
+            background: #f7faf5;
+            border-radius: 14px;
+            padding: 20px 16px;
+            text-align: center;
+        }
+        .product-item .emoji { font-size: 1.8rem; }
+        .product-item .name { font-size: 14px; font-weight: 600; color: #1a3b1a; margin: 6px 0 2px; }
+        .product-item .note { font-size: 12px; color: #668066; }
+
+        /* ===== Contact ===== */
+        .contact-section {
+            background: linear-gradient(135deg, #1b3c1a, #2d6a2e);
+            color: #fff;
+        }
+        .contact-section .section-title .tag {
+            background: rgba(255,255,255,0.15);
+            color: #fff;
+        }
+        .contact-section .section-title h2 { color: #fff; }
+        .contact-section .section-title p { color: rgba(255,255,255,0.7); }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        .contact-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .contact-info .info-item {
+            display: flex; align-items: center; gap: 12px;
+            margin-bottom: 16px;
+            font-size: 15px;
+            color: rgba(255,255,255,0.85);
+        }
+        .contact-info .info-item .icon {
+            width: 36px; height: 36px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.12);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+        .contact-map {
+            background: rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: 24px;
+            min-height: 200px;
+            display: flex; flex-direction: column;
+            justify-content: center;
+        }
+        .contact-map .map-url {
+            display: inline-block;
+            margin-top: 12px;
+            color: #a5d6a7;
+            text-decoration: underline;
+            font-size: 14px;
+        }
+        .contact-cta {
+            margin-top: 30px;
+        }
+        .contact-cta .btn {
+            background: rgba(255,255,255,0.15);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.25);
+        }
+        .contact-cta .btn:hover {
+            background: rgba(255,255,255,0.25);
+        }
+
+        /* ===== Footer ===== */
+        footer {
+            background: #132a12;
+            color: rgba(255,255,255,0.5);
+            text-align: center;
+            padding: 30px 24px;
+            font-size: 13px;
+        }
+        footer a { color: rgba(255,255,255,0.7); }
+        footer a:hover { color: #a5d6a7; }
+
+        /* ===== Back to Top ===== */
+        .back-top {
+            position: fixed; bottom: 32px; right: 32px;
+            width: 46px; height: 46px;
+            border-radius: 50%;
+            background: #4caf50;
+            color: #fff;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(76,175,80,0.3);
+            opacity: 0; transform: translateY(20px);
+            transition: all .3s;
+            pointer-events: none;
+            z-index: 999;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .back-top.show {
+            opacity: 1; transform: translateY(0);
+            pointer-events: auto;
+        }
+        .back-top:hover {
+            background: #2d6a2e;
+            transform: translateY(-3px);
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 800px) {
+            .nav-links {
+                display: none;
+                position: absolute; top: 68px; left: 0; right: 0;
+                background: rgba(255,255,255,0.98);
+                backdrop-filter: blur(12px);
+                flex-direction: column;
+                padding: 16px 24px;
+                border-bottom: 1px solid #eee;
+                gap: 12px;
+            }
+            .nav-links.open { display: flex; }
+            .hamburger { display: flex; }
+            .about-grid { grid-template-columns: 1fr; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .hero .stats { flex-direction: column; align-items: center; }
+        }
+
+        /* ===== Animations ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity .7s ease, transform .7s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== Blueberry special ===== */
+        .blueberry-highlight {
+            background: linear-gradient(135deg, #1a237e 0%, #283593 50%, #3949ab 100%);
+            color: #fff;
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 30px;
+        }
+        .blueberry-highlight h4 {
+            font-size: 1.3rem; margin-bottom: 16px;
+        }
+        .blueberry-highlight .varieties {
+            display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0;
+        }
+        .blueberry-highlight .varieties span {
+            background: rgba(255,255,255,0.12);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== Navbar ==================== -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#hero" class="logo">
+                <span class="logo-icon">🌿</span>
+                创艺生态园
+            </a>
+            <button class="hamburger" id="hamburger" aria-label="菜单">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="nav-links" id="navLinks">
+                <a href="#about">关于我们</a>
+                <a href="#honors">荣誉资质</a>
+                <a href="#attractions">核心项目</a>
+                <a href="#study">研学课程</a>
+                <a href="#stay">餐饮住宿</a>
+                <a href="#team">团建拓展</a>
+                <a href="#contact">联系我们</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== Hero ==================== -->
+    <section class="hero" id="hero">
+        <div class="hero-particles" id="particles"></div>
+        <div class="hero-content">
+            <div class="hero-badge">🏆 麻涌旅游协会 · 会长单位</div>
+            <h1>创艺<span>生态园</span></h1>
+            <p class="subtitle">东莞最大蓝莓基地之一 · 114亩自然生态乐园</p>
+            <p class="desc">
+                集蓝莓文化、自然教育、亲子游玩、户外体验、拓展团建于一体，<br>
+                「零污染、零排放」—— 取于自然，还于自然
+            </p>
+            <div class="stats">
+                <span>🌳 <strong>114</strong> 亩生态园区</span>
+                <span>🫐 <strong>30,000+</strong> 株蓝莓</span>
+                <span>🏅 <strong>13</strong> 项省级/市级荣誉</span>
+                <span>👥 季度接待 <strong>6万+</strong> 人次</span>
+            </div>
+            <div class="hero-btns">
+                <a href="#about" class="btn btn-primary">📖 探索园区</a>
+                <a href="#contact" class="btn btn-outline">📞 联系我们</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== About ==================== -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title fade-in">
+                <span class="tag">ABOUT</span>
+                <h2>关于创艺生态园</h2>
+                <p>自然生态环保为核心，现代自然生态乐园</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-visual fade-in">
+                    <div class="big-number">114 <small>亩</small></div>
+                    <p style="color:#336633;font-size:14px;">东莞市麻涌镇 · 距城际麻涌站1公里</p>
+                    <div class="number-row">
+                        <div class="number-item">
+                            <div class="num">30,000+</div>
+                            <div class="label">蓝莓植株</div>
+                        </div>
+                        <div class="number-item">
+                            <div class="num">26</div>
+                            <div class="label">景点导览</div>
+                        </div>
+                        <div class="number-item">
+                            <div class="num">70+</div>
+                            <div class="label">合作学校</div>
+                        </div>
+                        <div class="number-item">
+                            <div class="num">1,000</div>
+                            <div class="label">同时用餐</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-text fade-in">
+                    <h3>取于自然，还于自然</h3>
+                    <p>
+                        创艺生态园位于东莞市麻涌镇麻涌大道360号，占地114亩，以自然生态环保为核心，
+                        结合园区独特的园林种植基地，合理地利用自然资源衍生出以
+                        <strong>蓝莓主题乐园、热带雨林科普、动植物生命教育、垃圾分类回收、创意拓展团建</strong>
+                        为主题的现代自然生态乐园。
+                    </p>
+                    <p>
+                        2018年成功实现"北果南种"，引进蓝莓种植，如今已是东莞最大蓝莓基地之一。
+                        园区坚持"零污染、零排放"方针，57岁"新农人"袁万来先生倾心打造，每季度接待约6万人次。
+                    </p>
+                    <ul class="feature-list">
+                        <li>蓝莓主题乐园</li>
+                        <li>热带雨林科普长廊</li>
+                        <li>萌宠乐园 &amp; 两栖爬行馆</li>
+                        <li>昆虫小火车 680m</li>
+                        <li>垃圾分类体验馆</li>
+                        <li>星空露营 &amp; 艺术民宿</li>
+                        <li>真人CS &amp; 活力大冲关</li>
+                        <li>研学课程体系</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== Honors ==================== -->
+    <section class="honors" id="honors">
+        <div class="container">
+            <div class="section-title fade-in">
+                <span class="tag">HONORS</span>
+                <h2>荣誉资质</h2>
+                <p>省级背书 + 市镇两级全覆盖</p>
+            </div>
+            <div class="honor-grid">
+                <div class="honor-card fade-in">
+                    <div class="honor-num">🏆 连续11年</div>
+                    <div class="honor-name">广东省守合同重信用企业</div>
+                    <div class="honor-from">广东省市场监管局</div>
+                </div>
+                <div class="honor-card fade-in">
+                    <div class="honor-num">🏆 2020.11</div>
+                    <div class="honor-name">广东省示范家庭农场</div>
+                    <div class="honor-from">广东省农业农村厅</div>
+                </div>
+                <div class="honor-card fade-in">
+                    <div class="honor-num">🏆 2022.04</div>
+                    <div class="honor-name">广东省环境教育基地</div>
+                    <div class="honor-from">广东省生态环境厅</div>
+                </div>
+                <div class="honor-card fade-in">
+                    <div class="honor-num">🏆</div>
+                    <div class="honor-name">广东省自然学院创艺校点</div>
+                    <div class="honor-from">—</div>
+                </div>
+                <div class="honor-card fade-in">
+                    <div class="honor-num">🏆</div>
+                    <div class="honor-name">广东省休闲农业与乡村旅游示范点</div>
+                    <div class="honor-from">广东省农业农村厅及文化和旅游厅</div>
+                </div>
+                <div class="honor-card fade-in">
+                    <div class="honor-num">🏆 2018.03</div>
+                    <div class="honor-name">东莞市中小学生社会实践基地</div>
+                    <div class="honor-from">东莞市教育局</div>
+                </div>
+                <div class="honor-card fade-in">
+                    <div class="honor-num">🏆 2021.07</div>
+                    <div class="honor-name">东莞市农业科普教育实践基地</div>
+                    <div class="honor-from">东莞市农业农村局、教育局</div>
+                </div>
+                <div class="honor-card fade-in">
+                    <div class="honor-num">🏆 2022.10</div>
+                    <div class="honor-name">东莞市农业科技成果转化示范基地</div>
+                    <div class="honor-from">东莞市农业农村局</div>
+                </div>
+                <div class="honor-card fade-in">
+                    <div class="honor-num">🏆 2021.10</div>
+                    <div class="honor-name">东莞市示范家庭农场</div>
+                    <div class="honor-from">东莞市农业农村局</div>
+                </div>
+                <div class="honor-card fade-in">
+                    <div class="honor-num">🏆 2020.11</div>
+                    <div class="honor-name">东莞市休闲观光农业示范点</div>
+                    <div class="honor-from">东莞市农业农村局</div>
+                </div>
+                <div class="honor-card fade-in">
+                    <div class="honor-num">🏆 2022.05</div>
+                    <div class="honor-name">东莞市设施农业示范基地</div>
+                    <div class="honor-from">东莞市农业农村局</div>
+                </div>
+                <div class="honor-card fade-in">
+                    <div class="honor-num">🏆</div>
+                    <div class="honor-name">东莞市巾帼创业基地</div>
+                    <div class="honor-from">东莞市妇女联合会</div>
+                </div>
+                <div class="honor-card fade-in">
+                    <div class="honor-num">🏆</div>
+                    <div class="honor-name">麻涌镇垃圾分类教育实践基地</div>
+                    <div class="honor-from">麻涌镇</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== Attractions ==================== -->
+    <section class="attractions" id="attractions">
+        <div class="container">
+            <div class="section-title fade-in">
+                <span class="tag">ATTRACTIONS</span>
+                <h2>核心园区项目</h2>
+                <p>八大主题区域 · 二十六处景点</p>
+            </div>
+            <div class="attraction-grid">
+                <div class="attraction-card fade-in">
+                    <div class="emoji">🫐</div>
+                    <h3>蓝莓王国</h3>
+                    <p>80多亩、30000多株蓝莓，成功实现"北果南种"。自主培育5大品种：火花、追雪、春高、优系列、H5。采摘旺季4-5月，还有蓝莓迷宫（750㎡）等你挑战！</p>
+                </div>
+                <div class="attraction-card fade-in">
+                    <div class="emoji">🌴</div>
+                    <h3>热带雨林科普长廊</h3>
+                    <p>以热带雨林为主题，空气凤梨、积水凤梨、苔藓、兰花、石斛等打造原生态系统，将科普教育融入旅游之中。</p>
+                </div>
+                <div class="attraction-card fade-in">
+                    <div class="emoji">🌿</div>
+                    <h3>热带雨林区</h3>
+                    <p>"有生命、会呼吸"的原始雨林。球兰、蝴蝶兰等热带植物，参天大树、缠绕藤萝，加上喷射雾气——现实版绿野仙踪。</p>
+                </div>
+                <div class="attraction-card fade-in">
+                    <div class="emoji">🦚</div>
+                    <h3>萌宠乐园</h3>
+                    <p>孔雀、珍珠鸡、山羊、鸵鸟、小猪、鹦鹉、白鸽…还有两栖爬行馆：鬃狮蜥、睫角守宫、猪鼻蛇、角蛙，深受小朋友喜爱！</p>
+                </div>
+                <div class="attraction-card fade-in">
+                    <div class="emoji">🎠</div>
+                    <h3>童梦乐园</h3>
+                    <p>环保主题乐园，废旧轮胎变废为宝——卡通人物、坦克、车子。平衡秋千、跳跳床、云滑梯、攀爬等无动力设施，玩法层出不穷。</p>
+                </div>
+                <div class="attraction-card fade-in">
+                    <div class="emoji">🚂</div>
+                    <h3>昆虫小火车</h3>
+                    <p>五彩斑斓的蒸汽昆虫小火车，轨道全长680米。沿途欣赏神秘丛林、浪漫花海、碧绿草地、波光粼粼的河塘。</p>
+                </div>
+                <div class="attraction-card fade-in">
+                    <div class="emoji">♻️</div>
+                    <h3>创艺环保生态链</h3>
+                    <p>"园区产，园区消，园区资源内循环"。生活污水处理后循环灌溉园区，雨水收集处理为直饮水 + 园区用水。</p>
+                </div>
+                <div class="attraction-card fade-in">
+                    <div class="emoji">🌍</div>
+                    <h3>地球家园</h3>
+                    <p>20个不同场景，认识与观察自然景观、地理知识，理解人与自然的关系。核心理念：人类是"自然之子"。</p>
+                </div>
+            </div>
+
+            <div class="blueberry-highlight fade-in" style="margin-top:40px;">
+                <h4>🫐 蓝莓王国 · 五大自主品种</h4>
+                <p style="opacity:0.8;font-size:14px;">2018年"北果南种"成功引进 · 东莞最大蓝莓基地之一</p>
+                <div class="varieties">
+                    <span>🔥 创艺1号「火花」— 丰产型</span>
+                    <span>❄️ 创艺2号「追雪」— 早熟型</span>
+                    <span>🌿 创艺3号「春高」— 大果型</span>
+                    <span>🌟 创艺4号「优系列」— 超大果粒</span>
+                    <span>🌱 创艺5号「H5」— 直立生长</span>
+                </div>
+                <p style="opacity:0.8;font-size:14px;margin-top:10px;">
+                    🧃 蓝莓鲜果 · 蓝莓冰棍 · 蓝莓酱 · 蓝莓汁 · 蓝莓蛋挞 · 蓝莓吐司 · 蓝莓干
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== Route Map ==================== -->
+    <section class="route-section">
+        <div class="container">
+            <div class="section-title fade-in">
+                <span class="tag">ROUTE</span>
+                <h2>推荐游览路线</h2>
+                <p>26个景点 · 一步一景</p>
+            </div>
+            <div class="route-flow fade-in">
+                <span class="route-node"><span class="num">01</span> 生态停车场</span>
+                <span class="route-arrow">→</span>
+                <span class="route-node"><span class="num">02</span> 游客中心</span>
+                <span class="route-arrow">→</span>
+                <span class="route-node"><span class="num">03</span> 烟雨长廊</span>
+                <span class="route-arrow">→</span>
+                <span class="route-node"><span class="num">04</span> 萌宠乐园</span>
+                <span class="route-arrow">→</span>
+                <span class="route-node"><span class="num">05</span> 童梦乐园</span>
+                <span class="route-arrow">→</span>
+                <span class="route-node"><span class="num">06</span> 蓝莓王国</span>
+                <span class="route-arrow">→</span>
+                <span class="route-node"><span class="num">07</span> 活力大冲关</span>
+                <span class="route-arrow">→</span>
+                <span class="route-node"><span class="num">08</span> CS野战</span>
+                <span class="route-arrow">→</span>
+                <span class="route-node"><span class="num">09</span> 地球家园</span>
+                <span class="route-arrow">→</span>
+                <span class="route-node"><span class="num">10</span> 生命水源</span>
+                <span class="route-arrow">→</span>
+                <span class="route-node"><span class="num">11</span> 观景台</span>
+                <span class="route-arrow">→</span>
+                <span class="route-node"><span class="num">12</span> 生态厨房</span>
+                <span class="route-arrow">→</span>
+                <span class="route-node"><span class="num">13</span> 烟雨丛林</span>
+                <span class="route-arrow">→</span>
+                <span class="route-node"><span class="num">14</span> 昆虫屋</span>
+                <span class="route-arrow">→</span>
+                <span class="route-node"><span class="num">15</span> QQ农场</span>
+                <span class="route-arrow">→</span>
+                <span class="route-node"><span class="num">16</span> 百变大草坪</span>
+                <span class="route-arrow">→</span>
+                <span class="route-node"><span class="num">17</span> 昆虫小火车</span>
+                <span class="route-arrow">→</span>
+                <span class="route-node"><span class="num">18</span> 嬉水湾</span>
+                <span class="route-arrow">→</span>
+                <span class="route-node"><span class="num">19</span> 浪漫花海</span>
+                <span class="route-arrow">→</span>
+                <span class="route-node"><span class="num">20</span> 多功能场地</span>
+                <span class="route-arrow">→</span>
+                <span class="route-node"><span class="num">21</span> 热带雨林</span>
+                <span class="route-arrow">→</span>
+                <span class="route-node"><span class="num">22</span> 鱼菜共生</span>
+                <span class="route-arrow">→</span>
+                <span class="route-node"><span class="num">23</span> 石头文化</span>
+                <span class="route-arrow">→</span>
+                <span class="route-node"><span class="num">24</span> 蓝莓迷宫</span>
+                <span class="route-arrow">→</span>
+                <span class="route-node"><span class="num">25</span> 垃圾分类体验馆</span>
+                <span class="route-arrow">→</span>
+                <span class="route-node"><span class="num">26</span> 游船码头</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== Study ==================== -->
+    <section class="study-section" id="study">
+        <div class="container">
+            <div class="section-title fade-in">
+                <span class="tag">STUDY</span>
+                <h2>研学课程体系</h2>
+                <p>合作学校70+ · 立足自然环保教育</p>
+            </div>
+
+            <div class="course-category fade-in">
+                <h3>🌱 生态研学系列</h3>
+                <div class="course-grid">
+                    <div class="course-item">🐛 奇妙的蚯蚓塔</div>
+                    <div class="course-item">🐟 鱼菜共生</div>
+                    <div class="course-item">🏠 昆虫屋制作</div>
+                    <div class="course-item">🦟 生态灭蚊（养蚊桶）</div>
+                    <div class="course-item">🌍 地球家园（20场景）</div>
+                </div>
+            </div>
+
+            <div class="course-category fade-in">
+                <h3>🔬 科学小实验</h3>
+                <div class="course-grid">
+                    <div class="course-item">💧 神奇的水净化</div>
+                </div>
+            </div>
+
+            <div class="course-category fade-in">
+                <h3>🌴 植物科普</h3>
+                <div class="course-grid">
+                    <div class="course-item">🌿 探索热带雨林</div>
+                </div>
+            </div>
+
+            <div class="course-category fade-in">
+                <h3>🌾 农耕与农趣体验</h3>
+                <div class="course-grid">
+                    <div class="course-item">🌱 蔬菜种植</div>
+                    <div class="course-item">🥚 林间掏蛋</div>
+                    <div class="course-item">🌿 制作草头娃娃</div>
+                </div>
+            </div>
+
+            <div class="course-category fade-in">
+                <h3>🗑️ 垃圾分类主题研学</h3>
+                <div class="course-grid">
+                    <div class="course-item">♻️ 垃圾分类体验馆</div>
+                    <div class="course-item">📚 "垃圾分类我先行"主题课程</div>
+                </div>
+            </div>
+
+            <div class="course-category fade-in" style="margin-top:30px;text-align:center;color:#4d6b4d;font-size:14px;">
+                <p>🤝 合作学校：东华小学、南城开心实验学校、莞城中心小学、茶山镇中心小学、长安镇中心小学、<br>
+                沙田镇中心小学、寮步镇中心小学、博立雅外国语学校、中海未来实验小学 … 等 <strong>70余所学校</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== Dining & Accommodation ==================== -->
+    <section class="stay-section" id="stay">
+        <div class="container">
+            <div class="section-title fade-in">
+                <span class="tag">DINE &amp; STAY</span>
+                <h2>餐饮与住宿</h2>
+                <p>生态美食 · 星空露营 · 艺术民宿</p>
+            </div>
+            <div class="stay-grid">
+                <div class="stay-card fade-in">
+                    <div class="emoji">🍳</div>
+                    <h3>就餐区</h3>
+                    <p>生态厨房临水而建，可容纳 <strong>1000人</strong> 同时用餐</p>
+                    <ul>
+                        <li>🔥 柴火自烹 — 回归农村味道，亲手生火做饭</li>
+                        <li>🥘 水乡围餐 — 特色"莫氏麻涌龙船饭"国家注册商标</li>
+                        <li>🍖 户外烧烤 — 单租炉自带食材或园区配好</li>
+                    </ul>
+                </div>
+                <div class="stay-card fade-in">
+                    <div class="emoji">⛺</div>
+                    <h3>星空露营</h3>
+                    <p>约 <strong>3000㎡</strong>，最多容纳 <strong>300人</strong></p>
+                    <ul>
+                        <li>🎪 承接：车展、婚礼、生日会、团建、年会</li>
+                        <li>🍖 烤肉套餐（5人份起）、自助烧烤、自助简餐</li>
+                    </ul>
+                </div>
+                <div class="stay-card fade-in">
+                    <div class="emoji">🎨</div>
+                    <h3>艺术民宿</h3>
+                    <p>8种颜色不同卡通主题房间，走进宛如童话世界</p>
+                    <ul>
+                        <li>🛏️ 每间独立卫生间 + 空调 + 8个床位 + 全天热水</li>
+                        <li>👨‍👩‍👧‍👦 适合学生冬夏令营或团队居住</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== Team Building ==================== -->
+    <section class="team-section" id="team">
+        <div class="container">
+            <div class="section-title fade-in">
+                <span class="tag">TEAM BUILDING</span>
+                <h2>团建拓展</h2>
+                <p>专业指导团队 · 完善安全的拓展设施</p>
+            </div>
+
+            <div style="margin-bottom:30px;" class="fade-in">
+                <h3 style="font-size:1.05rem;color:#1a3b1a;margin-bottom:12px;">🏟️ 场地设施</h3>
+                <div class="stay-grid" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr));">
+                    <div class="team-card" style="text-align:left;">
+                        <h4>🌧️ 风雨大棚</h4>
+                        <p>不受天气影响的室内拓展空间</p>
+                    </div>
+                    <div class="team-card" style="text-align:left;">
+                        <h4>🌿 大草地</h4>
+                        <p>大型团建、拓展训练、亲子活动</p>
+                    </div>
+                    <div class="team-card" style="text-align:left;">
+                        <h4>🌳 森林小草地</h4>
+                        <p>小型团队、自然沉浸式活动</p>
+                    </div>
+                    <div class="team-card" style="text-align:left;">
+                        <h4>🏋️ 训练场</h4>
+                        <p>拓展训练、体能挑战</p>
+                    </div>
+                    <div class="team-card" style="text-align:left;">
+                        <h4>🎤 多功能舞台</h4>
+                        <p>LED大屏幕 + 操控室 + K歌设备</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="fade-in">
+                <h3 style="font-size:1.05rem;color:#1a3b1a;margin-bottom:12px;">🎯 特色项目</h3>
+                <div class="team-grid">
+                    <div class="team-card">
+                        <div class="emoji">🔫</div>
+                        <h4>真人CS</h4>
+                        <p>水弹枪 · 丛林穿梭 · 歼灭战/斩首行动</p>
+                    </div>
+                    <div class="team-card">
+                        <div class="emoji">🏃</div>
+                        <h4>活力大冲关</h4>
+                        <p>穿越电网 · 时空穿越 · 腾云驾雾</p>
+                    </div>
+                    <div class="team-card">
+                        <div class="emoji">🏹</div>
+                        <h4>奥运射箭</h4>
+                        <p>矫正身姿 · 增强力量 · 提升专注度</p>
+                    </div>
+                    <div class="team-card">
+                        <div class="emoji">🧗</div>
+                        <h4>毕业墙</h4>
+                        <p>经典团队协作项目</p>
+                    </div>
+                    <div class="team-card">
+                        <div class="emoji">🏢</div>
+                        <h4>公司定制拓展</h4>
+                        <p>企业个性化方案</p>
+                    </div>
+                    <div class="team-card">
+                        <div class="emoji">👨‍👩‍👧‍👦</div>
+                        <h4>亲子/学生拓展</h4>
+                        <p>家庭和学校定制</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="fade-in" style="margin-top:30px;background:#fff;border-radius:16px;padding:24px;text-align:center;">
+                <p style="color:#4d6b4d;font-size:14px;">
+                    🎖️ 冬夏令营 · 军事化管理 · 自然环保教育 · 核心素养能力提升
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== Products ==================== -->
+    <section class="product-section">
+        <div class="container">
+            <div class="section-title fade-in">
+                <span class="tag">PRODUCTS</span>
+                <h2>蓝莓产品矩阵</h2>
+                <p>从鲜果到深加工 · 天然零添加</p>
+            </div>
+            <div class="product-grid fade-in">
+                <div class="product-item">
+                    <div class="emoji">🫐</div>
+                    <div class="name">蓝莓鲜果</div>
+                    <div class="note">5个品种 · 2-4月</div>
+                </div>
+                <div class="product-item">
+                    <div class="emoji">🧃</div>
+                    <div class="name">蓝莓汁</div>
+                    <div class="note">300ML×10支/箱</div>
+                </div>
+                <div class="product-item">
+                    <div class="emoji">🍦</div>
+                    <div class="name">蓝莓冰棍</div>
+                    <div class="note">纯手工零添加</div>
+                </div>
+                <div class="product-item">
+                    <div class="emoji">🍯</div>
+                    <div class="name">蓝莓酱</div>
+                    <div class="note">180ML/瓶</div>
+                </div>
+                <div class="product-item">
+                    <div class="emoji">🍞</div>
+                    <div class="name">蓝莓蛋挞·吐司</div>
+                    <div class="note">园区现场烘焙</div>
+                </div>
+                <div class="product-item">
+                    <div class="emoji">🍬</div>
+                    <div class="name">蓝莓干</div>
+                    <div class="note">休闲零食</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== Waste Classification ==================== -->
+    <section style="background:#f0f7ef;padding:60px 0;">
+        <div class="container">
+            <div class="section-title fade-in">
+                <span class="tag">ECO</span>
+                <h2>垃圾分类 · 生态标杆</h2>
+                <p>2017年开始推行 · 麻涌镇垃圾分类标杆</p>
+            </div>
+            <div class="about-grid fade-in">
+                <div style="background:#fff;border-radius:20px;padding:32px;">
+                    <p style="font-size:15px;color:#4d6b4d;line-height:2;">
+                        🗑️ 设立特色垃圾分类投放桶，开展垃圾分类科普课程<br>
+                        🏆 被评为 <strong>"麻涌镇垃圾分类教育实践基地"</strong><br>
+                        📚 与麻涌镇垃圾分类办联合举办多期 <strong>"垃圾分类我先行，生态环保在我心"</strong> 主题研学课程<br>
+                        🏛️ 设有 <strong>麻涌镇垃圾分类体验馆</strong> 和 <strong>垃圾分类体验长廊</strong>
+                    </p>
+                </div>
+                <div style="background:linear-gradient(135deg,#1b3c1a,#2d6a2e);border-radius:20px;padding:32px;color:#fff;">
+                    <h4 style="font-size:1.2rem;margin-bottom:12px;">♻️ 创艺环保生态链</h4>
+                    <p style="opacity:0.9;font-size:14px;line-height:1.9;">
+                        「园区产，园区消，园区资源内循环」<br><br>
+                        💧 生活污水处理 → 循环灌溉园区<br>
+                        ☔ 雨水收集处理 → 直饮水 + 园区用水
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== Contact ==================== -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="section-title fade-in">
+                <span class="tag">CONTACT</span>
+                <h2>联系我们</h2>
+                <p>期待您的到来 · 感受自然生态之美</p>
+            </div>
+            <div class="contact-grid fade-in">
+                <div class="contact-info">
+                    <h3>📍 创艺生态园</h3>
+                    <div class="info-item">
+                        <span class="icon">📞</span>
+                        <div>
+                            <div style="font-weight:600;">客服电话</div>
+                            <div>189-2250-2266 / 189-3414-5815</div>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <span class="icon">📧</span>
+                        <div>
+                            <div style="font-weight:600;">服务邮箱</div>
+                            <div>3064200644@qq.com</div>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <span class="icon">📍</span>
+                        <div>
+                            <div style="font-weight:600;">园区地址</div>
+                            <div>东莞市麻涌镇麻涌大道360号</div>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <span class="icon">👤</span>
+                        <div>
+                            <div style="font-weight:600;">联系人</div>
+                            <div>苏小姐、钟先生</div>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <span class="icon">🚗</span>
+                        <div>
+                            <div style="font-weight:600;">交通指引</div>
+                            <div>距城际麻涌站1公里 · 距东莞市中心20分钟车程<br>距广州、深圳各约1小时车程</div>
+                        </div>
+                    </div>
+                    <div class="contact-cta">
+                        <a href="tel:18922502266" class="btn btn-primary" style="background:#fff;color:#2d6a2e;">📞 立即致电咨询</a>
+                    </div>
+                </div>
+                <div class="contact-map">
+                    <h4 style="margin-bottom:12px;">🗺️ 一键导航</h4>
+                    <p style="opacity:0.8;font-size:14px;margin-bottom:16px;">
+                        打开以下地图 App 搜索「创艺生态园」即可导航到达
+                    </p>
+                    <a class="map-url" href="https://uri.amap.com/marker?position=113.542423,23.061912&name=创艺生态园" target="_blank">
+                        📱 高德地图导航 →
+                    </a>
+                    <a class="map-url" href="https://api.map.baidu.com/place/detail?uid=xxx&output=html" target="_blank" style="margin-top:8px;">
+                        🗺️ 百度地图导航 →
+                    </a>
+                    <div style="margin-top:20px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.1);">
+                        <p style="opacity:0.7;font-size:13px;">
+                            🕐 建议游览时间：半天至一天<br>
+                            🫐 蓝莓采摘季：每年3月下旬-5月
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== Footer ==================== -->
+    <footer>
+        <div class="container">
+            <p>© 2026 创艺生态园 · 东莞市麻涌镇麻涌大道360号</p>
+            <p style="margin-top:4px;">
+                自然生态 · 环保教育 · 蓝莓文化 · <a href="#hero">返回首页 ↑</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- ==================== Back to Top ==================== -->
+    <button class="back-top" id="backTop" aria-label="返回顶部">↑</button>
+
+    <!-- ==================== JavaScript ==================== -->
+    <script>
+        (function() {
+            'use strict';
+
+            // ===== Particles =====
+            const particlesEl = document.getElementById('particles');
+            if (particlesEl) {
+                for (let i = 0; i < 28; i++) {
+                    const span = document.createElement('span');
+                    const size = 2 + Math.random() * 4;
+                    span.style.width = size + 'px';
+                    span.style.height = size + 'px';
+                    span.style.left = Math.random() * 100 + '%';
+                    span.style.animationDuration = (12 + Math.random() * 20) + 's';
+                    span.style.animationDelay = (Math.random() * 20) + 's';
+                    span.style.opacity = 0.2 + Math.random() * 0.4;
+                    particlesEl.appendChild(span);
+                }
+            }
+
+            // ===== Navbar scroll effect =====
+            const navbar = document.getElementById('navbar');
+            const backTop = document.getElementById('backTop');
+            let lastScroll = 0;
+
+            window.addEventListener('scroll', function() {
+                const scrollY = window.scrollY;
+                if (scrollY > 40) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+                // Back to top button
+                if (scrollY > 400) {
+                    backTop.classList.add('show');
+                } else {
+                    backTop.classList.remove('show');
+                }
+                lastScroll = scrollY;
+            });
+
+            backTop.addEventListener('click', function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // ===== Hamburger =====
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('navLinks');
+            hamburger.addEventListener('click', function() {
+                navLinks.classList.toggle('open');
+            });
+            // Close on link click
+            navLinks.querySelectorAll('a').forEach(function(link) {
+                link.addEventListener('click', function() {
+                    navLinks.classList.remove('open');
+                });
+            });
+
+            // ===== Scroll-triggered animations =====
+            const fadeEls = document.querySelectorAll('.fade-in');
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+            fadeEls.forEach(function(el) {
+                observer.observe(el);
+                // If already visible on load
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    el.classList.add('visible');
+                }
+            });
+
+        })();
+    </script>
+</body>
+</html>
